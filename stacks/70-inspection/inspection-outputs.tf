@@ -13,3 +13,10 @@ output "inspection_subnet_ids" {
 output "inspection_igw_id" {
   value = aws_internet_gateway.inspection.id
 }
+output "inspection_route_table_ids" {
+  value = {
+    external = aws_route_table.inspection_external.id
+    internal = aws_route_table.inspection_internal.id
+    tgw      = aws_route_table.inspection_tgw.id
+  }
+}
