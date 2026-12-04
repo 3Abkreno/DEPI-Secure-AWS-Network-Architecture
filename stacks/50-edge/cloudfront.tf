@@ -9,6 +9,7 @@ resource "aws_cloudfront_distribution" "main" {
   enabled     = true
   comment     = "secure-net edge"
   price_class = "PriceClass_100"
+  web_acl_id  = aws_wafv2_web_acl.main.arn
 
   # Origin 1: the ALB in front of PeerTube
   origin {
