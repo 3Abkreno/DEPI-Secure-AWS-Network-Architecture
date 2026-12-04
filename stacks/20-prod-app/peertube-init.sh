@@ -95,7 +95,7 @@ PT+=(-e PEERTUBE_ADMIN_EMAIL=admin@example.com)
 PT+=(-e "PT_INITIAL_ROOT_PASSWORD=$ROOT_PASS")
 PT+=(-e PEERTUBE_SIGNUP_ENABLED=false)
 PT+=(-v pt-data:/data -v pt-config:/config)
-docker run "${COMMON[@]}" "${PT[@]}" chocobozzz/peertube:production-bookworm
+docker run "${COMMON[@]}" "${PT[@]}" chocobozzz/peertube:production
 NG=(--name nginx -p 80:80)
 NG+=(-v "$DIR/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro")
 docker run "${COMMON[@]}" "${NG[@]}" nginx:alpine
